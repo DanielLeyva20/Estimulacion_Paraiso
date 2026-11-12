@@ -75,6 +75,15 @@
         ],
         "createdAt": "2026-11-03T00:40:00.000Z",
         "reason": "agent: appAdaptable directive sets src/srcset to real files in public/img at runtime; detector reads the static attribute as empty src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "web/src/app/secciones/talleres/tematico/taller-tematico.component.html"
+        ],
+        "createdAt": "2026-11-12T19:25:12.795Z",
+        "reason": "agent: appAdaptable directive sets src/srcset to real files in public/img at runtime; detector reads the static attribute as empty src"
       }
     ]
   }

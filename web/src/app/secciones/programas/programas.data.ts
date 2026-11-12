@@ -62,7 +62,12 @@ export const PROGRAMAS: readonly Programa[] = [
       'Sesiones con juegos, música, texturas y movimiento pensados para cada etapa: caminar con seguridad, trepar, ' +
       'explorar con las manos y decir sus primeras palabras. Te contamos cómo acompañar cada logro también en casa.',
     desarrolla: ['Motricidad', 'Lenguaje', 'Sentidos', 'Vínculo afectivo'],
-    foto: { src: 'img/bebe-juguetes.webp', alt: 'Bebé sentado rodeado de juguetes y libros', ancho: 1400, alto: 933 },
+    foto: {
+      src: 'img/sensorial-arena.webp',
+      alt: 'Niño explorando la arena de la mesa sensorial',
+      ancho: 1600,
+      alto: 1200
+    },
     icono: 'bebe',
     tema: {
       franja: 'bg-turquesa franja-clara',
@@ -99,7 +104,12 @@ export const PROGRAMAS: readonly Programa[] = [
       'Arte, música, cuentos y juego en grupo, con una rutina amable que les da seguridad. Es el primer paso para ' +
       'compartir con otros niños y prepararse con alegría para el cole.',
     desarrolla: ['Creatividad', 'Socialización', 'Autonomía', 'Rutinas'],
-    foto: { src: 'img/taller-arte.webp', alt: 'Maestra pintando con un grupo de niños', ancho: 1000, alto: 1333 },
+    foto: {
+      src: 'img/aula-ronda.webp',
+      alt: 'Profesora cantando y jugando con los niños sentados alrededor de la mesa',
+      ancho: 1280,
+      alto: 720
+    },
     icono: 'grupo',
     tema: {
       franja: 'bg-mostaza franja-clara',
@@ -137,10 +147,10 @@ export const PROGRAMAS: readonly Programa[] = [
       'con paciencia y cariño por personas que conocen su nombre y sus costumbres.',
     desarrolla: ['Cuidado diario', 'Aprendizaje', 'Hábitos', 'Juego libre'],
     foto: {
-      src: 'img/bebe-explora.webp',
-      alt: 'Niña pequeña explorando un juguete en una sala luminosa',
-      ancho: 1000,
-      alto: 1500
+      src: 'img/lectura-grupo.webp',
+      alt: 'Niños sentados en el rincón de lectura mirando cuentos junto a sus peluches',
+      ancho: 1600,
+      alto: 1200
     },
     icono: 'corazon',
     tema: {

@@ -34,7 +34,8 @@ export type NombreIcono =
   | 'youtube'
   | 'facebook'
   | 'tiktok'
-  | 'sol';
+  | 'sol'
+  | 'dinosaurio';
 
 /** Ícono decorativo. Su tamaño se controla con la variable `--icono-tamano` y su color con `currentColor`. */
 @Component({

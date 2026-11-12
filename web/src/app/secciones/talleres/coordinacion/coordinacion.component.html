@@ -7,7 +7,8 @@
         class="paso"
         [class.activo]="activo() === i"
         [appRevelar]="i * retrasoPorPasoMs"
-        (pointerenter)="mostrar(i, $event)">
+        (pointerenter)="mostrar(i, $event)"
+      >
         <span class="numero" aria-hidden="true">{{ i + 1 }}</span>
         <h4 class="text-[1.1rem]">{{ paso.titulo }}</h4>
         <p class="text-[0.98rem] text-tinta-suave">{{ paso.texto }}</p>
@@ -19,7 +20,8 @@
             [width]="paso.foto.ancho"
             [height]="paso.foto.alto"
             loading="lazy"
-            decoding="async" />
+            decoding="async"
+          />
         </span>
       </li>
     }
@@ -38,7 +40,8 @@
           [width]="paso.foto.ancho"
           [height]="paso.foto.alto"
           loading="lazy"
-          decoding="async" />
+          decoding="async"
+        />
       }
     </div>
   </figure>

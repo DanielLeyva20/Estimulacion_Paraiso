@@ -20,6 +20,13 @@ let avisarFinDeCarga!: () => void;
  */
 export const cargaTerminada = new Promise<void>((resolver) => (avisarFinDeCarga = resolver));
 
+let avisarPantallaRetirada!: () => void;
+/**
+ * Se cumple cuando la pantalla de carga ya desapareció del todo. Recién ahí se dibujan las secciones
+ * diferidas: hacerlo antes congela el hilo principal justo durante la animación de entrada.
+ */
+export const pantallaRetirada = new Promise<void>((resolver) => (avisarPantallaRetirada = resolver));
+
 /**
  * Dirige la salida de la pantalla de carga de index.html, en cada visita y en cada recarga. Cuando la
  * página está pintada y las fuentes listas, las puertas del castillo se abren (`.abriendo`) y luego la
@@ -29,7 +36,11 @@ export const cargaTerminada = new Promise<void>((resolver) => (avisarFinDeCarga 
  */
 export async function ocultarPantallaDeCarga(): Promise<void> {
   const pantalla = document.getElementById(ID_PANTALLA);
-  if (!pantalla) return avisarFinDeCarga();
+  if (!pantalla) {
+    avisarFinDeCarga();
+    avisarPantallaRetirada();
+    return;
+  }
 
   await Promise.all([
     esperar(Math.max(0, TIEMPO_MINIMO_MS - performance.now())),
@@ -45,7 +56,10 @@ export async function ocultarPantallaDeCarga(): Promise<void> {
   document.documentElement.classList.remove(CLASE_DOCUMENTO_CARGANDO);
   pantalla.classList.add(CLASE_ENTRANDO);
   avisarFinDeCarga();
-  esperarTransicion(pantalla, 'opacity').then(() => pantalla.remove());
+  esperarTransicion(pantalla, 'opacity').then(() => {
+    pantalla.remove();
+    avisarPantallaRetirada();
+  });
 }
 
 /**

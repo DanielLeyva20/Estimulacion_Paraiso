@@ -9,6 +9,7 @@ import { IconoComponent } from '../../shared/icono/icono.component';
 import { RevelarDirective } from '../../shared/revelar/revelar.directive';
 import { SiluetasFondoComponent } from '../../shared/silueta/siluetas-fondo.component';
 import { CoordinacionComponent } from './coordinacion/coordinacion.component';
+import { TallerTematicoComponent } from './tematico/taller-tematico.component';
 import {
   FOTO_TALLER_INICIAL,
   IdModalidad,
@@ -36,7 +37,8 @@ import {
     GarabatoComponent,
     IconoComponent,
     RevelarDirective,
-    SiluetasFondoComponent
+    SiluetasFondoComponent,
+    TallerTematicoComponent
   ],
   styleUrl: './talleres.component.css',
   templateUrl: './talleres.component.html'

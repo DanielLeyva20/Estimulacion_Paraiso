@@ -54,7 +54,7 @@
  * lo que dura la salida (display y overlay con allow-discrete) para que el panel alcance a irse.
  */
 .menu {
-  --menu-duracion: 0.45s;
+  --menu-duracion: 0.3s;
   inset: 0;
   width: 100%;
   max-width: none;
@@ -73,24 +73,26 @@
   display: block;
 }
 
-/* Fondo atenuado y apenas desenfocado detrás del panel (se ve en escritorio). */
+/*
+ * Fondo atenuado detrás del panel (se ve en escritorio). Solo color, sin desenfoque: un backdrop-filter
+ * obliga a desenfocar toda la página (y el video de la portada) en cada cuadro, y traba la animación.
+ */
 .menu::backdrop {
   background-color: rgb(19 34 43 / 0);
-  backdrop-filter: blur(0);
   transition:
     background-color var(--menu-duracion) ease-out,
-    backdrop-filter var(--menu-duracion) ease-out,
     display var(--menu-duracion) allow-discrete,
     overlay var(--menu-duracion) allow-discrete;
 }
 .menu[open]::backdrop {
-  background-color: rgb(19 34 43 / 0.45);
-  backdrop-filter: blur(3px);
+  background-color: rgb(19 34 43 / 0.55);
 }
 
 /*
  * Panel turquesa (de claro a oscuro, para que el texto blanco tenga buen contraste). En el celular
- * ocupa la pantalla y se abre en círculo desde el botón; en escritorio, ver la media query de abajo.
+ * ocupa la pantalla y crece desde el botón con opacity y scale: las dos las anima la GPU, así que no
+ * se traba aunque la página esté ocupada (un clip-path, en cambio, se repinta en cada cuadro).
+ * Sale más rápido de lo que entra. En escritorio, ver la media query de abajo.
  */
 .menu-panel {
   --origen: calc(100% - var(--spacing-gutter) - 22px) 34px;
@@ -105,12 +107,19 @@
   background: linear-gradient(165deg, #0b8f80 0%, var(--color-turquesa-oscuro) 55%, #065a51 100%);
   color: var(--color-blanco);
   overscroll-behavior: contain;
-  clip-path: circle(0 at var(--origen));
-  transition: clip-path 0.35s cubic-bezier(0.55, 0, 1, 0.45);
+  opacity: 0;
+  scale: 0.94;
+  transform-origin: var(--origen);
+  transition:
+    opacity 0.2s ease-out,
+    scale 0.2s ease-out;
 }
 .menu[open] .menu-panel {
-  clip-path: circle(150vmax at var(--origen));
-  transition: clip-path 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.3s ease-out,
+    scale 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .menu-cabecera {
@@ -271,11 +280,11 @@
     translate: 0 16px;
   }
   .menu[open] .menu-panel {
-    clip-path: circle(0 at var(--origen));
+    opacity: 0;
+    scale: 0.94;
   }
   .menu[open]::backdrop {
     background-color: rgb(19 34 43 / 0);
-    backdrop-filter: blur(0);
   }
 }
 
@@ -306,17 +315,19 @@
     padding: 20px 28px 110px;
     border-radius: 32px 0 0 32px;
     box-shadow: -30px 0 60px -30px rgb(0 0 0 / 0.5);
-    clip-path: none;
+    opacity: 1;
+    scale: 1;
     translate: 100% 0;
-    transition: translate 0.35s cubic-bezier(0.55, 0, 1, 0.45);
+    transition: translate 0.3s cubic-bezier(0.55, 0, 1, 0.45);
   }
   .menu[open] .menu-panel {
-    clip-path: none;
     translate: 0 0;
-    transition: translate 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+    transition: translate 0.5s cubic-bezier(0.32, 0.72, 0, 1);
   }
   @starting-style {
     .menu[open] .menu-panel {
+      opacity: 1;
+      scale: 1;
       translate: 100% 0;
     }
   }

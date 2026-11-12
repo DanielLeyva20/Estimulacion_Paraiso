@@ -1,0 +1,421 @@
+:host {
+  display: block;
+}
+
+/* ---------- Ambientes: fondo y colores de cada taller ---------- */
+[data-ambiente='selva'] {
+  --tema-claro: var(--color-pasto-oscuro);
+  --tema-oscuro: var(--color-bosque);
+  --tema-acento: var(--color-mostaza);
+}
+/* Tierra de chacra: del ocre al marrón de los surcos. */
+[data-ambiente='chacra'] {
+  --tema-claro: #c27a2c;
+  --tema-oscuro: #6e3f17;
+  --tema-acento: var(--color-pasto);
+}
+[data-ambiente='pintura'] {
+  --tema-claro: var(--color-morado);
+  --tema-oscuro: var(--color-morado-oscuro);
+  --tema-acento: var(--color-coral);
+}
+
+/* ---------- Cabecera ---------- */
+.tematicos-cabecera {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(20px, 2.6vw, 28px);
+}
+@media (min-width: 64rem) {
+  .tematicos-cabecera {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.tematicos-titulo {
+  font-size: clamp(1.6rem, 1.6vw + 1rem, 2.2rem);
+  line-height: 1.1;
+}
+
+.tematicos-controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Pestañas: cada una con el color de su taller; la activa se llena de ese color. */
+.tematicos-pestanas {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background-color: var(--color-blanco);
+  box-shadow: var(--shadow-etiqueta);
+}
+@media (min-width: 48rem) {
+  .tematicos-pestanas {
+    display: flex;
+    flex: none;
+  }
+}
+
+.tematicos-pestana {
+  --icono-tamano: 16px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px 14px 4px 5px;
+  border-radius: 999px;
+  color: var(--color-tinta);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-suave),
+    color 0.25s var(--ease-suave),
+    scale 0.15s ease-out;
+}
+.tematicos-pestana:active {
+  scale: 0.96;
+}
+.tematicos-pestana:focus-visible,
+.tematicos-flecha:focus-visible {
+  outline: 3px solid var(--color-mostaza);
+  outline-offset: 3px;
+}
+.tematicos-pestana-icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: var(--tema-claro);
+  color: var(--color-blanco);
+  transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tematicos-pestana[aria-current='true'] {
+  background-color: var(--tema-oscuro);
+  color: var(--color-blanco);
+}
+.tematicos-pestana[aria-current='true'] .tematicos-pestana-icono {
+  background-color: var(--tema-acento);
+  color: var(--color-tinta);
+  rotate: -12deg;
+}
+/* En el celular las tres pestañas comparten el ancho: solo ícono y nombre corto. */
+@media (max-width: 30rem) {
+  .tematicos-pestana {
+    gap: 4px;
+    padding: 4px 8px 4px 4px;
+    font-size: 0.8rem;
+  }
+  .tematicos-pestana-icono {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.tematicos-flecha {
+  --icono-tamano: 20px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background-color: var(--color-blanco);
+  color: var(--color-tinta);
+  box-shadow: var(--shadow-etiqueta);
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    scale 0.15s ease-out;
+}
+.tematicos-flecha:active:not(:disabled) {
+  scale: 0.94;
+}
+.tematicos-flecha:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Pista ---------- */
+/* Scroll horizontal con imán: nativo al deslizar con el dedo o el trackpad. El relleno inferior deja
+   lugar a la sombra de las tarjetas (que si no se cortaría) y el margen negativo lo compensa. */
+.tematicos-pista {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  gap: 24px;
+  margin: -20px -20px -44px;
+  padding: 20px 20px 44px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+}
+.tematicos-pista::-webkit-scrollbar {
+  display: none;
+}
+/* En el celular cada tarjeta ocupa casi todo el ancho y se asoma la siguiente: invita a deslizar. */
+@media (max-width: 47.99rem) {
+  .tematicos-pista {
+    grid-auto-columns: 88%;
+    gap: 12px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+}
+
+/* ---------- Tarjeta de cada taller ---------- */
+.tematico {
+  position: relative;
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 56px);
+  border-radius: clamp(26px, 3vw, 36px);
+  background:
+    radial-gradient(circle at 15% 10%, rgb(255 255 255 / 0.14), transparent 45%),
+    linear-gradient(150deg, var(--tema-claro), var(--tema-oscuro));
+  color: var(--color-blanco);
+  box-shadow: var(--shadow-tarjeta);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+@media (min-width: 64rem) {
+  .tematico {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* Textura sutil propia de cada ambiente, sobre el degradado. */
+.tematico::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+/* Chacra: surcos en diagonal, como la tierra arada. */
+[data-ambiente='chacra'].tematico::before {
+  background: repeating-linear-gradient(-12deg, transparent 0 34px, rgb(255 255 255 / 0.05) 34px 38px);
+}
+/* Pintura: salpicaduras de colores muy suaves. */
+[data-ambiente='pintura'].tematico::before {
+  background:
+    radial-gradient(circle at 78% 82%, rgb(247 179 43 / 0.18), transparent 18%),
+    radial-gradient(circle at 92% 30%, rgb(20 179 163 / 0.16), transparent 14%),
+    radial-gradient(circle at 8% 70%, rgb(244 105 106 / 0.16), transparent 16%);
+}
+
+.tematico-texto {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
+}
+
+.tematico-etiqueta {
+  --icono-tamano: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0.16);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tematico-titulo {
+  position: relative;
+  font-size: clamp(1.75rem, 2.4vw + 1rem, 2.9rem);
+  line-height: 1.05;
+}
+.tematico-resalte {
+  color: var(--color-mostaza);
+}
+[data-ambiente='chacra'] .tematico-resalte {
+  color: var(--color-pasto-claro);
+}
+
+.tematico-actividad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tematico-actividad-icono {
+  --icono-tamano: 18px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background-color: var(--tema-acento);
+  color: var(--color-tinta);
+}
+
+/* ---------- Fotos: 2×2, como láminas con borde blanco ---------- */
+.tematico-fotos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 20px);
+}
+.tematico-foto {
+  --giro: calc((var(--orden) - 1.5) * 2.4deg);
+  padding: clamp(5px, 0.6vw, 8px);
+  border-radius: clamp(16px, 1.6vw, 22px);
+  background-color: var(--color-blanco);
+  box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.6);
+  rotate: var(--giro);
+  transition:
+    rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease;
+  transition-delay: calc(var(--orden) * 50ms);
+}
+.tematico-foto:nth-child(even) {
+  translate: 0 16px;
+}
+.tematico-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: clamp(11px, 1.1vw, 15px);
+  object-fit: cover;
+}
+/* En el celular la tarjeta se compacta: primero las fotos (cuadradas), luego un texto más ajustado y
+   el botón a todo el ancho. Así cada taller cabe casi en una pantalla. */
+@media (max-width: 47.99rem) {
+  .tematico {
+    gap: 22px;
+  }
+  .tematico-fotos {
+    order: -1;
+  }
+  .tematico-foto img {
+    aspect-ratio: 1;
+  }
+  .tematico-foto:nth-child(even) {
+    translate: 0 6px;
+  }
+  .tematico-texto {
+    gap: 14px;
+    font-size: 0.95rem;
+  }
+  .tematico-texto ul {
+    gap: 8px;
+  }
+  .tematico-actividad-icono {
+    width: 28px;
+    height: 28px;
+    border-radius: 10px;
+    --icono-tamano: 15px;
+  }
+  .tematico-texto .boton {
+    justify-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* Mientras un taller no es el activo, sus láminas quedan algo más giradas y chicas; al llegar a él
+   se acomodan una tras otra, como si se pegaran en ese momento. */
+.tematico:not(.activo) .tematico-foto {
+  rotate: calc(var(--giro) * 3);
+  scale: 0.92;
+  opacity: 0.75;
+  transition-delay: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tematico-foto:hover {
+    rotate: 0deg;
+    scale: 1.05;
+    transition-delay: 0ms;
+  }
+  .tematicos-pestana:not([aria-current='true']):hover {
+    background-color: var(--color-crema-2);
+  }
+  .tematicos-pestana:hover .tematicos-pestana-icono {
+    rotate: -12deg;
+  }
+  .tematicos-flecha:hover:not(:disabled) {
+    scale: 1.06;
+  }
+}
+
+/* ---------- Figuras del fondo (máscaras; el color lo da text-*) ---------- */
+.adorno {
+  position: absolute;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask: var(--forma) center / contain no-repeat;
+  pointer-events: none;
+}
+.adorno[data-forma='huella'] {
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92c-14 0-22-10-20-22 1-6 6-11 6-17l-6-30c-1-5 6-7 8-2l9 26 3-38c0-6 8-6 8 0l3 38 9-26c2-5 9-3 8 2l-6 30c0 6 5 11 6 17 2 12-6 22-20 22Z'/%3E%3C/svg%3E");
+}
+.adorno[data-forma='hoja'] {
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4C18 26 10 62 34 88l4 8 4-2-3-7c2-18 8-34 20-52-9 19-13 35-13 50C78 80 92 42 50 4Z'/%3E%3C/svg%3E");
+}
+.adorno[data-forma='sol'] {
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='22'/%3E%3Cg id='r'%3E%3Crect x='47' y='2' width='6' height='16' rx='3'/%3E%3Crect x='47' y='82' width='6' height='16' rx='3'/%3E%3C/g%3E%3Cuse href='%23r' transform='rotate(45 50 50)'/%3E%3Cuse href='%23r' transform='rotate(90 50 50)'/%3E%3Cuse href='%23r' transform='rotate(135 50 50)'/%3E%3C/svg%3E");
+}
+.adorno[data-forma='zanahoria'] {
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 38h40L53 96h-6Z'/%3E%3Cpath d='M50 36c-3-14-9-24-20-30 12 2 18 10 20 20 2-10 8-18 20-20-11 6-17 16-20 30Z'/%3E%3C/svg%3E");
+}
+.adorno[data-forma='mancha'] {
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M52 14c9 0 11 13 21 12s15 9 9 18 5 15-3 22-18 2-22 12-19 9-23 0-15-4-19-13 6-18 0-26 8-17 18-13 10-22 19-12Z'/%3E%3Ccircle cx='88' cy='14' r='5'/%3E%3Ccircle cx='10' cy='86' r='4'/%3E%3Ccircle cx='86' cy='88' r='3'/%3E%3C/svg%3E");
+}
+.adorno[data-forma='gota'] {
+  border-radius: 50%;
+  mask: none;
+}
+
+/* ---------- Puntos de avance (solo celular) ---------- */
+.tematicos-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+@media (min-width: 48rem) {
+  .tematicos-puntos {
+    display: none;
+  }
+}
+.tematicos-punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgb(19 34 43 / 0.2);
+  transition:
+    width 0.3s var(--ease-suave),
+    background-color 0.3s ease;
+}
+.tematicos-punto.activo {
+  width: 24px;
+  background-color: var(--color-tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tematico-foto,
+  .tematicos-pestana-icono {
+    transition: none;
+  }
+}

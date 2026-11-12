@@ -394,10 +394,31 @@
 .abriendo .carga-nombre {
   opacity: 0;
 }
+/*
+ * Desde aquí todo el trabajo es abrir y entrar. Los adornos que no paran (sol, nubes, árboles, destellos,
+ * puntos) se congelan: a esta altura no se notan y así no le quitan cuadros a la entrada. El castillo
+ * pasa a su propia capa de GPU antes del zoom, para que este no tenga que crearla en el primer cuadro.
+ */
+.abriendo :is(.carga-sol, .carga-nube, .carga-arbol, .carga-destellos span, .carga-puntos span) {
+  animation-play-state: paused;
+}
+.abriendo .carga-castillo {
+  will-change: scale;
+}
 
 /* ---------- Acto 3: se entra por la puerta ---------- */
+/*
+ * Zoom hasta que la puerta llena la pantalla; el final lo cubre la luz (.carga-luz), así que no hace
+ * falta crecer más. La sombra del logo se quita: escalar un filtro obliga a redibujarlo enorme.
+ */
 .entrando .carga-castillo {
-  scale: 26;
+  scale: 14;
+}
+.entrando .carga-logo {
+  filter: none;
+}
+.entrando .carga-mariposa {
+  animation-play-state: paused;
 }
 .entrando .carga-cielo {
   scale: 1.3;

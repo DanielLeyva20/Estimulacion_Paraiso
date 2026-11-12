@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { iniciarAnalitica } from './core/analitica';
-import { ocultarPantallaDeCarga } from './core/pantalla-carga';
+import { ocultarPantallaDeCarga, pantallaRetirada } from './core/pantalla-carga';
 import { AcequiaComponent } from './secciones/acequia/acequia.component';
 import { ConfianzaComponent } from './secciones/confianza/confianza.component';
 import { EncabezadoComponent } from './secciones/encabezado/encabezado.component';
@@ -44,7 +44,20 @@ import { WhatsappFlotanteComponent } from './secciones/whatsapp-flotante/whatsap
   templateUrl: './app.component.html'
 })
 export class AppComponent {
+  /**
+   * Cuántas tandas de secciones diferidas ya se dibujaron (ver app.component.html). Empiezan recién con
+   * la pantalla de carga fuera y van de a una, cada vez que el navegador queda libre: así ninguna
+   * tanda congela la página el tiempo suficiente como para notarse al empezar a desplazarse.
+   */
+  readonly tandasDibujadas = signal(0);
+
   constructor() {
+    pantallaRetirada.then(async () => {
+      for (let tanda = 1; tanda <= TANDAS_DIFERIDAS; tanda++) {
+        await enReposo();
+        this.tandasDibujadas.set(tanda);
+      }
+    });
     const destroyRef = inject(DestroyRef);
     // El salto al ancla espera a que se retire la pantalla de carga: mientras está, el scroll va bloqueado.
     afterNextRender(() =>
@@ -54,6 +67,19 @@ export class AppComponent {
       })
     );
   }
+}
+
+const TANDAS_DIFERIDAS = 3;
+/** Si el navegador nunca queda libre (página muy ocupada), igual se sigue pasado este tiempo. */
+const ESPERA_MAXIMA_REPOSO_MS = 600;
+
+/** Espera a que el navegador quede libre (Safari no tiene requestIdleCallback: un turno de setTimeout). */
+function enReposo(): Promise<void> {
+  return new Promise((resolver) =>
+    'requestIdleCallback' in window
+      ? requestIdleCallback(() => resolver(), { timeout: ESPERA_MAXIMA_REPOSO_MS })
+      : setTimeout(resolver, 50)
+  );
 }
 
 /**

@@ -20,6 +20,7 @@ import {
   FILTROS_GALERIA,
   FiltroGaleria,
   FOTOS_GALERIA,
+  FOTOS_POR_TANDA,
   FotoGaleria,
   IdFiltro,
   SILUETAS_GALERIA,
@@ -35,7 +36,8 @@ const ANCHO_FOTO_DESTACADA = '(min-width: 48rem) 50vw, 100vw';
 const DESLIZAMIENTO_MINIMO_PX = 50;
 
 /**
- * Galería filtrable por categoría. Al cambiar de filtro, las fotos se reacomodan con la
+ * Galería filtrable por categoría. Con "Todas" muestra las fotos de a tandas de 12 y cada
+ * "Ver más fotos" suma otra (las ocultas no se descargan). Al cambiar de filtro, las fotos se reacomodan con la
  * API View Transitions (si el navegador la soporta). Con mouse, cada foto se inclina hacia el
  * puntero. Al tocarla se abre el visor: flechas, teclado, miniaturas o deslizar con el dedo.
  */
@@ -67,6 +69,14 @@ export class GaleriaComponent {
   readonly filtroActivo = signal<IdFiltro>('todas');
   readonly fotosVisibles = computed(() => this.fotos.filter((foto) => this.coincideConFiltro(foto)));
 
+  /** Con "Todas" la grilla muestra las fotos de a tandas; cada "Ver más fotos" suma otra. */
+  private readonly cantidadEnTodas = signal(FOTOS_POR_TANDA);
+  readonly fotosEnGrilla = computed(() =>
+    this.filtroActivo() === 'todas' ? this.fotosVisibles().slice(0, this.cantidadEnTodas()) : this.fotosVisibles()
+  );
+  private readonly idsEnGrilla = computed(() => new Set(this.fotosEnGrilla().map((foto) => foto.id)));
+  readonly fotosOcultas = computed(() => this.fotosVisibles().length - this.fotosEnGrilla().length);
+
   private readonly indiceEnVisor = signal(0);
   readonly fotoEnVisor = computed(() => this.fotosVisibles()[this.indiceEnVisor()] ?? null);
   readonly posicionEnVisor = computed(() => this.indiceEnVisor() + 1);
@@ -81,11 +91,15 @@ export class GaleriaComponent {
 
   readonly anuncioDeFiltro = computed(() => {
     const filtro = this.filtros.find((f) => f.id === this.filtroActivo());
-    const cantidad = this.fotosVisibles().length;
-    return filtro?.id === 'todas'
-      ? `Mostrando las ${cantidad} fotos`
-      : `Mostrando ${cantidad} fotos de ${filtro?.nombre}`;
+    const enGrilla = this.fotosEnGrilla().length;
+    const total = this.fotosVisibles().length;
+    if (filtro?.id !== 'todas') return `Mostrando ${total} fotos de ${filtro?.nombre}`;
+    return enGrilla < total ? `Mostrando ${enGrilla} de ${total} fotos` : `Mostrando las ${total} fotos`;
   });
+
+  estaEnGrilla(foto: FotoGaleria): boolean {
+    return this.idsEnGrilla().has(foto.id);
+  }
 
   coincideConFiltro(foto: FotoGaleria): boolean {
     return this.filtroActivo() === 'todas' || foto.categoria === this.filtroActivo();
@@ -111,19 +125,26 @@ export class GaleriaComponent {
 
   elegirFiltro(filtro: IdFiltro): void {
     if (filtro === this.filtroActivo()) return;
+    this.conTransicion(() => this.filtroActivo.set(filtro));
+  }
 
+  /** Suma una tanda; si después quedarían menos de media tanda, las muestra todas de una vez. */
+  verMasFotos(): void {
+    const total = this.fotos.length;
+    const siguiente = this.cantidadEnTodas() + FOTOS_POR_TANDA;
+    this.conTransicion(() => this.cantidadEnTodas.set(total - siguiente < FOTOS_POR_TANDA / 2 ? total : siguiente));
+  }
+
+  /** Aplica un cambio de la grilla con View Transitions, si el navegador la soporta y hay movimiento. */
+  private conTransicion(cambio: () => void): void {
     const aplicar = () => {
-      this.filtroActivo.set(filtro);
+      cambio();
       // La transición fotografía el DOM al terminar esta función: hay que pintarlo ya.
       this.detectorDeCambios.detectChanges();
     };
-
     const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!document.startViewTransition || sinMovimiento) {
-      aplicar();
-      return;
-    }
-    document.startViewTransition(aplicar);
+    if (!document.startViewTransition || sinMovimiento) aplicar();
+    else document.startViewTransition(aplicar);
   }
 
   esFotoEnVisor(foto: FotoGaleria): boolean {

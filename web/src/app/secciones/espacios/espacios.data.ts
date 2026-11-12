@@ -32,48 +32,103 @@ export interface Espacio {
   readonly fotos: readonly Foto[];
 }
 
+/** Los espacios reales del centro, con sus fotos (ver public/img_oficiales). */
 export const ESPACIOS: readonly Espacio[] = [
   {
-    id: 'juego',
-    nombre: 'Sala de juego y arte',
+    id: 'rincones',
+    nombre: 'Rincones de juego y lectura',
     resumen:
-      'Un espacio luminoso con mesitas y sillas a su altura, rincones de juego simbólico y materiales para pintar, ' +
-      'construir y descubrir. Aquí los niños se mueven, crean y aprenden jugando.',
+      'Una casita con cocina y frutería para jugar a cocinar y a comprar, y un rincón de lectura con cuentos y ' +
+      'peluches para sentarse a mirar libros. Todo a su altura, para que exploren con libertad.',
     detalles: [
-      { texto: 'Mobiliario a la medida de los más pequeños', icono: 'bebe' },
-      { texto: 'Rincón de cocinita y casitas para el juego simbólico', icono: 'casa' },
-      { texto: 'Pintura, texturas y materiales sensoriales', icono: 'pincel' },
-      { texto: 'Bloques, instrumentos y juguetes para cada etapa', icono: 'pelota' }
+      { texto: 'Cocinita y frutería para el juego simbólico', icono: 'casa' },
+      { texto: 'Rincón de lectura con cuentos y peluches', icono: 'libro' },
+      { texto: 'Muebles y juguetes a la medida de los más pequeños', icono: 'bebe' },
+      { texto: 'Un casillero para la mochila de cada niño', icono: 'corazon' }
     ],
     tema: { fondo: 'bg-coral', anillo: 'ring-coral', icono: 'bg-coral/20 text-coral-oscuro' },
     fotos: [
       {
-        src: 'img/sala-juego-mesas.webp',
-        alt: 'Sala con mesitas y sillas infantiles, y casitas de juego al fondo',
-        ancho: 1400,
-        alto: 933
+        src: 'img/rincon-cocinita.webp',
+        alt: 'Casita de madera con cocinita, microondas y frutería de juguete',
+        ancho: 1600,
+        alto: 1200
       },
-      { src: 'img/manos-pintura.webp', alt: 'Niña sonriendo con las manos pintadas de celeste', ancho: 1200, alto: 800 },
-      { src: 'img/bloques.webp', alt: 'Niño apilando cubos de colores', ancho: 1000, alto: 1500 }
+      {
+        src: 'img/rincon-lectura.webp',
+        alt: 'Rincón de lectura con cuentos en repisas y peluches sobre cojines',
+        ancho: 1600,
+        alto: 1200
+      },
+      { src: 'img/fruteria.webp', alt: 'Niño jugando con frutas de juguete en la frutería', ancho: 1200, alto: 1600 }
     ]
   },
   {
-    id: 'padres',
-    nombre: 'Área para padres',
+    id: 'sensorial',
+    nombre: 'Zona sensorial y aula',
     resumen:
-      'Un lugar cómodo para esperar, conversar con el equipo sobre los avances de tu hijo o acompañarlo en las ' +
-      'actividades. Creemos que el desarrollo de un niño se construye en familia.',
+      'Mesas sensoriales con arena y juguetes para descubrir con las manos, paneles de actividades en la pared y un ' +
+      'aula con mesas y sillas a su medida, donde comparten actividades guiadas por sus profesoras.',
     detalles: [
-      { texto: 'Espacio cómodo para esperar con tranquilidad', icono: 'reloj' },
-      { texto: 'Conversaciones sobre cómo va tu hijo', icono: 'mensaje' },
-      { texto: 'Actividades donde mamá y papá participan', icono: 'familia' },
-      { texto: 'Ideas para seguir estimulando en casa', icono: 'casa' }
+      { texto: 'Mesas sensoriales con arena y texturas', icono: 'mano' },
+      { texto: 'Paneles de actividades para manos curiosas', icono: 'pelota' },
+      { texto: 'Aula con mesas y sillas a su altura', icono: 'grupo' },
+      { texto: 'Actividades acompañadas por sus profesoras', icono: 'corazon' }
     ],
-    tema: { fondo: 'bg-azul', anillo: 'ring-azul', icono: 'bg-azul/15 text-azul-oscuro' },
+    tema: { fondo: 'bg-turquesa', anillo: 'ring-turquesa', icono: 'bg-turquesa/20 text-turquesa-oscuro' },
     fotos: [
-      { src: 'img/padres-sesion.webp', alt: 'Mamá sentada con su hijo en una actividad grupal', ancho: 1400, alto: 933 },
-      { src: 'img/mama-bebe.webp', alt: 'Mamá y bebé riendo juntos', ancho: 1000, alto: 1500 },
-      { src: 'img/xilofono.webp', alt: 'Bebé jugando con un xilófono de colores', ancho: 1200, alto: 800 }
+      {
+        src: 'img/mesa-sensorial.webp',
+        alt: 'Mesa sensorial de madera con arena y juguetes bajo un panel de actividades',
+        ancho: 1600,
+        alto: 1200
+      },
+      {
+        src: 'img/sensorial-profesora.webp',
+        alt: 'Profesora acompañando a tres niños en la mesa sensorial',
+        ancho: 1600,
+        alto: 1200
+      },
+      {
+        src: 'img/aula-grupo.webp',
+        alt: 'Niños sentados alrededor de una mesa verde con su profesora',
+        ancho: 1600,
+        alto: 1200
+      }
+    ]
+  },
+  {
+    id: 'patio',
+    nombre: 'Patio de juegos',
+    resumen:
+      'Un patio con césped para moverse con seguridad: trampolín con malla, piscina de pelotas, resbaladera, ' +
+      'mecedoras y carritos para empujar. Aquí corren, trepan y juegan juntos.',
+    detalles: [
+      { texto: 'Césped suave para jugar con seguridad', icono: 'hoja' },
+      { texto: 'Trampolín con malla y piscina de pelotas', icono: 'pelota' },
+      { texto: 'Resbaladera, mecedoras y carritos', icono: 'sol' },
+      { texto: 'Movimiento y juego al aire libre', icono: 'grupo' }
+    ],
+    tema: { fondo: 'bg-mostaza', anillo: 'ring-mostaza', icono: 'bg-mostaza/25 text-mostaza-oscuro' },
+    fotos: [
+      {
+        src: 'img/patio-trampolin.webp',
+        alt: 'Patio con césped, trampolín con malla y resbaladera',
+        ancho: 1600,
+        alto: 1200
+      },
+      {
+        src: 'img/patio-pelotas.webp',
+        alt: 'Niña jugando en la piscina de pelotas dentro del trampolín',
+        ancho: 1200,
+        alto: 1600
+      },
+      {
+        src: 'img/patio-carritos.webp',
+        alt: 'Dos niños empujando carritos de juguete por el patio',
+        ancho: 1200,
+        alto: 1600
+      }
     ]
   }
 ];

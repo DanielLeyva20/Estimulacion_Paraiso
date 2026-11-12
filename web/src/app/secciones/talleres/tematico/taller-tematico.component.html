@@ -1,0 +1,114 @@
+<section class="tematicos" aria-roledescription="carrusel" aria-labelledby="titulo-tematicos" appRevelar>
+  <!-- Cabecera: título del bloque, pestañas por taller y flechas. -->
+  <div class="tematicos-cabecera">
+    <div class="grid gap-1">
+      <h3 id="titulo-tematicos" class="tematicos-titulo">
+        Nuestros talleres <span class="resalte-recortado text-mostaza">temáticos</span>
+      </h3>
+      <p class="text-tinta-suave">Cada cierto tiempo Mi Paraíso se transforma. Estos son los últimos.</p>
+    </div>
+
+    <div class="tematicos-controles">
+      <div class="tematicos-pestanas" role="group" aria-label="Elegir taller" (keydown)="alPresionarTecla($event)">
+        @for (taller of talleres; track taller.id; let i = $index) {
+          <button
+            type="button"
+            class="tematicos-pestana"
+            [attr.data-ambiente]="taller.ambiente"
+            [attr.aria-controls]="'taller-' + taller.id"
+            [attr.aria-current]="indiceActivo() === i ? 'true' : null"
+            (click)="irA(i)"
+          >
+            <span class="tematicos-pestana-icono"><app-icono [nombre]="taller.icono" /></span>
+            {{ taller.nombre }}
+          </button>
+        }
+      </div>
+      <div class="flex gap-2 max-md:hidden">
+        <button
+          type="button"
+          class="tematicos-flecha"
+          aria-label="Taller anterior"
+          [disabled]="esPrimero()"
+          (click)="anterior()"
+        >
+          <app-icono nombre="anterior" />
+        </button>
+        <button
+          type="button"
+          class="tematicos-flecha"
+          aria-label="Taller siguiente"
+          [disabled]="esUltimo()"
+          (click)="siguiente()"
+        >
+          <app-icono nombre="siguiente" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pista con scroll-snap: cada tarjeta es un taller con su propio ambiente. -->
+  <div #pista class="tematicos-pista" (scroll)="alDesplazar()">
+    @for (taller of talleres; track taller.id; let i = $index) {
+      <article
+        class="tematico"
+        role="group"
+        aria-roledescription="diapositiva"
+        [id]="'taller-' + taller.id"
+        [attr.aria-label]="taller.nombre + ', ' + (i + 1) + ' de ' + talleres.length"
+        [attr.data-ambiente]="taller.ambiente"
+        [class.activo]="indiceActivo() === i"
+      >
+        @for (adorno of taller.adornos; track $index) {
+          <span class="adorno" [attr.data-forma]="adorno.forma" [class]="adorno.clases" aria-hidden="true"></span>
+        }
+
+        <div class="tematico-texto">
+          <span class="tematico-etiqueta"><app-icono [nombre]="taller.icono" /> {{ taller.etiqueta }}</span>
+          <h4 class="tematico-titulo">
+            ¡Taller de <span class="resalte-recortado tematico-resalte">{{ taller.nombre }}</span>!
+            <app-garabato class="-top-5 -right-9 w-9 rotate-12 text-mostaza max-sm:hidden" forma="rayitos" />
+          </h4>
+          <p class="max-w-xl text-white/90">{{ taller.descripcion }}</p>
+
+          <ul class="grid gap-2.5 sm:grid-cols-2">
+            @for (actividad of taller.actividades; track actividad) {
+              <li class="tematico-actividad">
+                <span class="tematico-actividad-icono"><app-icono [nombre]="taller.icono" /></span>
+                {{ actividad }}
+              </li>
+            }
+          </ul>
+
+          <a class="boton boton-blanco mt-1" [href]="whatsapp" target="_blank" rel="noopener">
+            Pregunta por el próximo taller <app-icono nombre="flecha" />
+          </a>
+        </div>
+
+        <!-- Cuatro fotos reales del taller, como láminas pegadas con distinta inclinación. -->
+        <ul class="tematico-fotos" [attr.aria-label]="'Fotos del taller de ' + taller.nombre.toLowerCase()">
+          @for (foto of taller.fotos; track foto.src; let j = $index) {
+            <li class="tematico-foto" [style.--orden]="j">
+              <img
+                [appAdaptable]="foto.src"
+                sizes="(min-width: 64rem) 240px, 42vw"
+                [alt]="foto.alt"
+                [width]="foto.ancho"
+                [height]="foto.alto"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+
+  <!-- Puntos de avance: en el celular indican que hay más talleres al deslizar. -->
+  <div class="tematicos-puntos" aria-hidden="true">
+    @for (taller of talleres; track taller.id; let i = $index) {
+      <span class="tematicos-punto" [class.activo]="indiceActivo() === i"></span>
+    }
+  </div>
+</section>

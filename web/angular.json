@@ -53,7 +53,12 @@
                   "img/Foto_directora.jpeg",
                   "img/sala-juego.jpg",
                   "img/logo_MiParaiso.png",
-                  "video/portada-original.mp4"
+                  "video/portada-original.mp4",
+                  "img_oficiales/**",
+                  "img_tematicaDinosaurios/**",
+                  "Img_Lugar/**",
+                  "img_pintura/**",
+                  "Img_Campesino/**"
                 ]
               }
             ],

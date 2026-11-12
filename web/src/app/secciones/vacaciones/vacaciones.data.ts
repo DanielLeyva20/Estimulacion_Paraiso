@@ -88,29 +88,29 @@ export const DATOS_VACACIONES: readonly DatoVacaciones[] = [
 
 export const FOTOS_COLLAGE: readonly FotoCollage[] = [
   {
-    src: 'img/vacaciones-dibujo.webp',
-    alt: 'Profesora dibujando junto a una niña en un aula colorida',
-    ancho: 1400,
-    alto: 934,
-    leyenda: 'Dibujo con la profe',
+    src: 'img/patio-mecedora.webp',
+    alt: 'Niño balanceándose en una mecedora naranja en el patio',
+    ancho: 1600,
+    alto: 1200,
+    leyenda: 'A mecerse en el patio',
     proporcion: 'aspect-4/3',
     clases: 'top-[3%] left-0 z-1 w-[64%] [--lamina-giro:-3deg]'
   },
   {
-    src: 'img/vacaciones-burbujas.webp',
-    alt: 'Bebé rodeado de burbujas en un patio soleado',
-    ancho: 1000,
-    alto: 1500,
-    leyenda: 'Burbujas en el patio',
+    src: 'img/patio-pelotas.webp',
+    alt: 'Niña jugando en la piscina de pelotas',
+    ancho: 1200,
+    alto: 1600,
+    leyenda: 'Piscina de pelotas',
     proporcion: 'aspect-3/4',
     clases: 'top-0 right-0 z-2 w-[38%] [--lamina-giro:4deg]'
   },
   {
-    src: 'img/vacaciones-manitos.webp',
-    alt: 'Dibujos hechos con las manos pintadas, colgados a secar',
-    ancho: 1400,
-    alto: 1134,
-    leyenda: 'Manitos de colores',
+    src: 'img/musica-trompeta.webp',
+    alt: 'Niños sentados tocando instrumentos de juguete',
+    ancho: 1600,
+    alto: 1200,
+    leyenda: 'Música y juego',
     proporcion: 'aspect-4/3',
     clases: 'bottom-0 left-[14%] z-3 w-[50%] [--lamina-giro:2deg]'
   }

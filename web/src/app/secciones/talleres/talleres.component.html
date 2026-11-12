@@ -5,9 +5,7 @@
 
   <div class="contenedor relative grid gap-[clamp(56px,7vw,96px)]">
     <!-- En escritorio el título y la bajada van lado a lado. -->
-    <header
-      class="grid items-end gap-x-[clamp(32px,5vw,80px)] gap-y-5 lg:grid-cols-2"
-      data-acequia="talleres">
+    <header class="grid items-end gap-x-[clamp(32px,5vw,80px)] gap-y-5 lg:grid-cols-2" data-acequia="talleres">
       <h2 id="titulo-talleres" appRevelar>
         Talleres <span class="resalte-recortado text-coral">personalizados</span>, a la medida de tu hijo
       </h2>
@@ -40,7 +38,9 @@
               <span class="block text-[0.92rem] font-normal text-tinta-suave">Elige uno o varios.</span>
             </span>
             @if (temasEnOrden().length > 0) {
-              <span class="paso-contador">{{ temasEnOrden().length }} {{ temasEnOrden().length === 1 ? 'elegido' : 'elegidos' }}</span>
+              <span class="paso-contador"
+                >{{ temasEnOrden().length }} {{ temasEnOrden().length === 1 ? 'elegido' : 'elegidos' }}</span
+              >
             }
           </legend>
           <div class="flex flex-wrap gap-2.5">
@@ -50,7 +50,8 @@
                 class="tema-armador"
                 [attr.data-tono]="tema.tono"
                 [attr.aria-pressed]="estaElegido(tema.id)"
-                (click)="alternarTema(tema.id)">
+                (click)="alternarTema(tema.id)"
+              >
                 <span class="tema-icono"><app-icono [nombre]="tema.icono" /></span>
                 {{ tema.nombre }}
                 <span class="tema-check"><app-icono nombre="check" /></span>
@@ -73,7 +74,8 @@
                   name="modalidad-taller"
                   [value]="opcion.id"
                   [checked]="modalidad() === opcion.id"
-                  (change)="elegirModalidad(opcion.id)" />
+                  (change)="elegirModalidad(opcion.id)"
+                />
                 <span class="modalidad-marca" aria-hidden="true"></span>
                 <span class="modalidad-icono"><app-icono [nombre]="opcion.icono" /></span>
                 <span class="leading-tight font-bold">{{ opcion.nombre }}</span>
@@ -97,7 +99,8 @@
                 [width]="foto.ancho"
                 [height]="foto.alto"
                 loading="lazy"
-                decoding="async" />
+                decoding="async"
+              />
             }
             @if (temasEnOrden().length) {
               <ul class="absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5" aria-hidden="true">
@@ -121,7 +124,9 @@
             </p>
             <p class="flex items-center gap-2.5 rounded-parcela-sm bg-crema px-3.5 py-2.5 text-[0.95rem]">
               <span class="[--icono-tamano:20px]"><app-icono nombre="grupo" /></span>
-              <span><strong class="font-semibold">{{ nombreModalidad() }}</strong> · {{ detalleModalidad() }}</span>
+              <span
+                ><strong class="font-semibold">{{ nombreModalidad() }}</strong> · {{ detalleModalidad() }}</span
+              >
             </p>
             <a class="boton w-full" [href]="enlaceWhatsapp()" target="_blank" rel="noopener">
               <app-icono nombre="whatsapp" /> Consultar este taller
@@ -130,6 +135,9 @@
         </div>
       </aside>
     </div>
+
+    <!-- El último taller temático (hoy, dinosaurios), con fotos reales. -->
+    <app-taller-tematico />
 
     <app-coordinacion [pasos]="pasos" />
   </div>

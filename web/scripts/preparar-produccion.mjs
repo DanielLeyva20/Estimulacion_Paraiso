@@ -182,7 +182,7 @@ function datosEstructurados() {
     name: negocio.nombre,
     description: negocio.descripcion,
     url: absoluta('/'),
-    image: [absoluta(IMAGEN_COMPARTIR), absoluta('/img/sala-juego.webp'), absoluta('/img/sala-amplia.webp')],
+    image: [absoluta(IMAGEN_COMPARTIR), absoluta('/img/rincon-cocinita.webp'), absoluta('/img/mesa-sensorial.webp'), absoluta('/img/patio-trampolin.webp')],
     logo: absoluta('/icono-512.png'),
     telephone: negocio.telefono,
     address: {

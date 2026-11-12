@@ -13,26 +13,35 @@
   <app-programas />
 
   <!--
-    Carga diferida: lo que está debajo de los programas va en un paquete aparte que se descarga
-    cuando el navegador queda libre, así la portada aparece antes. El marcador reserva alto para que
-    la página no salte mientras tanto.
+    Carga diferida: lo que está debajo de los programas va en paquetes aparte. Se descargan cuando el
+    navegador queda libre (prefetch on idle), pero se dibujan recién cuando la pantalla de carga terminó,
+    en tres tandas (ver tandasDibujadas): así su trabajo no le quita cuadros a la animación del castillo
+    ni traba los primeros desplazamientos. Cada marcador reserva alto para que la página no salte.
   -->
-  @defer (on idle) {
+  @defer (when tandasDibujadas() >= 1; prefetch on idle) {
     <app-vacaciones />
     <app-talleres />
     <app-galeria />
+  } @placeholder {
+    <div class="min-h-[200svh]" aria-hidden="true"></div>
+  }
+  @defer (when tandasDibujadas() >= 2; prefetch on idle) {
     <app-nosotros />
     <app-confianza />
     <app-pasos />
+  } @placeholder {
+    <div class="min-h-[120svh]" aria-hidden="true"></div>
+  }
+  @defer (when tandasDibujadas() >= 3; prefetch on idle) {
     <app-preguntas />
     <app-matricula />
     <app-ubicacion />
   } @placeholder {
-    <div class="min-h-[400svh]" aria-hidden="true"></div>
+    <div class="min-h-[80svh]" aria-hidden="true"></div>
   }
 </main>
 
-@defer (on idle) {
+@defer (when tandasDibujadas() >= 3; prefetch on idle) {
   <app-pie />
 }
 <app-whatsapp-flotante />
