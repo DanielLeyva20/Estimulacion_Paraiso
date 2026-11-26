@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMERO = '51974987291';
-export const WHATSAPP_VISIBLE = '974 987 291';
+export const WHATSAPP_NUMERO = '51996276838';
+export const WHATSAPP_VISIBLE = '996 276 838';
 export const UBICACION = 'Imperial, Cañete';
 
 export interface Coordenadas {

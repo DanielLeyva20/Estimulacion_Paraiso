@@ -5,7 +5,7 @@
   "negocio": {
     "nombre": "Mi Paraíso",
     "descripcion": "Centro de estimulación temprana, nido y talleres para niños de 1 a 2 años en Imperial, Cañete.",
-    "telefono": "+51974987291",
+    "telefono": "+51996276838",
     "localidad": "Imperial",
     "provincia": "Cañete",
     "region": "Lima",
@@ -14,6 +14,9 @@
     "latitud": -13.0610454,
     "longitud": -76.352939,
     "directora": "Yesenia Matos Sánchez",
-    "redesSociales": []
+    "redesSociales": [
+      "https://www.facebook.com/share/1LzRYz2S3p/",
+      "https://www.tiktok.com/@estimulacionparai"
+    ]
   }
 }
