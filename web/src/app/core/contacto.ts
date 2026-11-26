@@ -8,11 +8,11 @@ export interface Coordenadas {
 }
 
 /**
- * PROVISIONAL: Plaza de Armas de Imperial (OpenStreetMap), mientras se confirma la dirección exacta del local.
- * Al tenerla, se cambian estas coordenadas y REFERENCIA_UBICACION; el mapa y el botón "Cómo llegar" se actualizan solos.
+ * Local de Mi Paraíso: 2 de Mayo 256, Imperial 15701 (coordenadas de Google Maps). Si cambia, se actualizan
+ * aquí y en sitio.config.json (direccion, latitud, longitud); el mapa y el botón "Cómo llegar" siguen solos.
  */
-export const COORDENADAS_DEL_CENTRO: Coordenadas = { latitud: -13.0610454, longitud: -76.352939 };
-export const REFERENCIA_UBICACION = 'Plaza de Armas de Imperial (referencial)';
+export const COORDENADAS_DEL_CENTRO: Coordenadas = { latitud: -13.0608796, longitud: -76.3541662 };
+export const REFERENCIA_UBICACION = '2 de Mayo 256';
 
 export function comoLlegarUrl({ latitud, longitud }: Coordenadas = COORDENADAS_DEL_CENTRO): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${latitud},${longitud}`;

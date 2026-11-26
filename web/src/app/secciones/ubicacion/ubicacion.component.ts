@@ -46,7 +46,7 @@ export class UbicacionComponent {
   readonly ubicacion = UBICACION;
   readonly referencia = REFERENCIA_UBICACION;
   readonly comoLlegar = comoLlegarUrl();
-  readonly whatsapp = whatsappUrl('Hola Mi Paraíso, ¿me pueden enviar la ubicación exacta del local?');
+  readonly whatsapp = whatsappUrl('Hola Mi Paraíso, quisiera agendar una visita al local.');
   readonly mapaListo = signal(false);
 
   constructor() {

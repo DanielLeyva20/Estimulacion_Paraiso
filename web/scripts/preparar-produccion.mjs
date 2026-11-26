@@ -200,6 +200,7 @@ function datosEstructurados() {
     address: {
       '@type': 'PostalAddress',
       ...(negocio.direccion && { streetAddress: negocio.direccion }),
+      ...(negocio.codigoPostal && { postalCode: negocio.codigoPostal }),
       addressLocality: negocio.localidad,
       addressRegion: negocio.region,
       addressCountry: negocio.pais

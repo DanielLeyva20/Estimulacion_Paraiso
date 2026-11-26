@@ -26,7 +26,8 @@ export const PREGUNTAS_FRECUENTES: readonly PreguntaFrecuente[] = [
   },
   {
     pregunta: '¿Dónde están ubicados?',
-    respuesta: 'Estamos en Imperial, Cañete. Te enviamos la dirección exacta y la ubicación por WhatsApp.'
+    respuesta:
+      'Estamos en 2 de Mayo 256, Imperial, Cañete. En la sección Cómo llegar abres la ruta en tu mapa, o escríbenos por WhatsApp y coordinamos tu visita.'
   },
   {
     pregunta: '¿Qué necesita llevar mi hijo?',

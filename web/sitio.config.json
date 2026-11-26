@@ -10,13 +10,15 @@
     "provincia": "Cañete",
     "region": "Lima",
     "pais": "PE",
-    "direccion": "",
-    "latitud": -13.0610454,
-    "longitud": -76.352939,
+    "direccion": "2 de Mayo 256",
+    "codigoPostal": "15701",
+    "latitud": -13.0608796,
+    "longitud": -76.3541662,
     "directora": "Yesenia Matos Sánchez",
     "redesSociales": [
       "https://www.facebook.com/share/1LzRYz2S3p/",
-      "https://www.tiktok.com/@estimulacionparai"
+      "https://www.tiktok.com/@estimulacionparai",
+      "https://www.youtube.com/@EstimulacionParaiso"
     ]
   }
 }

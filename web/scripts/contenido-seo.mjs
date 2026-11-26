@@ -53,6 +53,10 @@ export function leerContenido(raizWeb) {
 
 const lista = (items) => items.join(', ');
 
+/** "2 de Mayo 256, Imperial 15701, Cañete, Lima, Perú" (la calle y el código postal solo si están configurados). */
+const ubicacion = ({ direccion, codigoPostal, localidad, provincia }) =>
+  [direccion, [localidad, codigoPostal].filter(Boolean).join(' '), provincia, 'Lima', 'Perú'].filter(Boolean).join(', ');
+
 /** Resumen visible para quien no ejecuta JavaScript. Angular lo reemplaza al arrancar. */
 export function resumenEstatico({ negocio }, { programas, preguntas, aniosColegio }) {
   const whatsapp = `https://wa.me/${negocio.telefono.replace(/\D/g, '')}`;
@@ -80,7 +84,7 @@ ${programas
 ${preguntas.map((f) => `      <h3>${escapar(f.pregunta)}</h3>\n      <p>${escapar(f.respuesta)}</p>`).join('\n')}
 
       <h2>Dónde estamos y cómo contactarnos</h2>
-      <p>${escapar(negocio.localidad)}, ${escapar(negocio.provincia)}, Lima, Perú. La dirección exacta y la ubicación se envían por WhatsApp.</p>
+      <p>${escapar(ubicacion(negocio))}. Para coordinar una visita, escríbenos por WhatsApp.</p>
       <p><a href="${whatsapp}">Escríbenos por WhatsApp: ${escapar(visible)}</a></p>
     </main>`;
 }
@@ -173,7 +177,7 @@ ${programas.map((p) => `- [${p.nombre}](${absoluta('/#programas')}): ${p.descrip
 - [Galería de fotos](${absoluta('/#galeria')}): fotos reales del centro y de sus talleres.
 - [Quién dirige el centro](${absoluta('/#nosotros')}): ${negocio.directora}.
 - [Matrícula](${absoluta('/#matricula')}): cómo inscribir a tu hijo.
-- [Cómo llegar](${absoluta('/#ubicacion')}): ${negocio.localidad}, ${negocio.provincia}.
+- [Cómo llegar](${absoluta('/#ubicacion')}): ${ubicacion(negocio)}.
 
 ## Preguntas frecuentes
 ${preguntas.map((f) => `- ${f.pregunta} ${f.respuesta}`).join('\n')}
