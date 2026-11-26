@@ -36,6 +36,8 @@ export const ANCHOS_DE_FOTOS: Readonly<Record<string, readonly number[]>> = {
   'img/lectura-grupo.webp': [480, 960, 1600],
   'img/lockers-mochilas.webp': [480, 960, 1200],
   'img/mesa-sensorial.webp': [480, 960, 1600],
+  'img/miss-heidy.webp': [336],
+  'img/miss-indira.webp': [336],
   'img/musica-instrumentos.webp': [480, 960, 1600],
   'img/musica-trompeta.webp': [480, 960, 1600],
   'img/musica-xilofono.webp': [480, 960, 1200],

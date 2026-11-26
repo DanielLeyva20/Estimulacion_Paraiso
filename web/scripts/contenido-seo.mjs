@@ -40,15 +40,17 @@ export function leerContenido(raizWeb) {
     )
   ].map(([, pregunta, respuesta]) => ({ pregunta: pregunta.replace(/\\'/g, "'"), respuesta: unirLiterales(respuesta) }));
 
-  const anios = /ANIOS_DEL_COLEGIO\s*=\s*(\d+)/.exec(leer('nosotros/nosotros.data.ts'))?.[1];
+  const datosNosotros = leer('nosotros/nosotros.data.ts');
+  const anios = /ANIOS_DEL_COLEGIO\s*=\s*(\d+)/.exec(datosNosotros)?.[1];
+  const equipo = [...datosNosotros.matchAll(/nombre:\s*'(Miss [^']+)',\s*apellidos:\s*'([^']+)'/g)].map(([, nombre, apellidos]) => `${nombre} ${apellidos}`);
 
-  if (programas.length === 0 || preguntas.length === 0 || !anios) {
+  if (programas.length === 0 || preguntas.length === 0 || !anios || equipo.length === 0) {
     throw new Error(
       'No se pudieron leer programas, preguntas o años del colegio de los archivos *.data.ts. ' +
-        `Programas: ${programas.length}, preguntas: ${preguntas.length}. ¿Cambió su estructura? Ajusta scripts/contenido-seo.mjs.`
+        `Programas: ${programas.length}, preguntas: ${preguntas.length}, profesoras: ${equipo.length}. ¿Cambió su estructura? Ajusta scripts/contenido-seo.mjs.`
     );
   }
-  return { programas, preguntas, aniosColegio: Number(anios) };
+  return { programas, preguntas, equipo, aniosColegio: Number(anios) };
 }
 
 const lista = (items) => items.join(', ');
@@ -58,12 +60,12 @@ const ubicacion = ({ direccion, codigoPostal, localidad, provincia }) =>
   [direccion, [localidad, codigoPostal].filter(Boolean).join(' '), provincia, 'Lima', 'Perú'].filter(Boolean).join(', ');
 
 /** Resumen visible para quien no ejecuta JavaScript. Angular lo reemplaza al arrancar. */
-export function resumenEstatico({ negocio }, { programas, preguntas, aniosColegio }) {
+export function resumenEstatico({ negocio }, { programas, preguntas, equipo, aniosColegio }) {
   const whatsapp = `https://wa.me/${negocio.telefono.replace(/\D/g, '')}`;
   const visible = negocio.telefono.replace(/^\+51/, '').replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
   return `<main class="sin-js">
       <h1>${escapar(negocio.nombre)} · Estimulación temprana en ${escapar(negocio.localidad)}, ${escapar(negocio.provincia)}</h1>
-      <p>${escapar(negocio.nombre)} es un centro de estimulación temprana, nido y talleres para niños de 1 a 2 años en ${escapar(negocio.localidad)}, provincia de ${escapar(negocio.provincia)} (Lima, Perú). Trabaja en grupos pequeños, con espacios pensados para el tamaño y el ritmo de los niños, y con los padres bienvenidos. Lo dirige ${escapar(negocio.directora)}, profesora y directora del colegio Mi Pequeño Paraíso, con ${aniosColegio} años de trayectoria.</p>
+      <p>${escapar(negocio.nombre)} es un centro de estimulación temprana, nido y talleres para niños de 1 a 2 años en ${escapar(negocio.localidad)}, provincia de ${escapar(negocio.provincia)} (Lima, Perú). Trabaja en grupos pequeños, con espacios pensados para el tamaño y el ritmo de los niños, y con los padres bienvenidos. Lo coordina ${escapar(negocio.directora)}, coordinadora general del centro, profesora y directora del colegio Mi Pequeño Paraíso, con ${aniosColegio} años de trayectoria, junto a las profesoras ${escapar(equipo.join(' y '))}.</p>
 
       <h2>Programas para niños de 1 a 2 años</h2>
 ${programas
@@ -162,10 +164,10 @@ Sitemap: ${sitemapUrl}
 }
 
 /** llms.txt: guía en Markdown para asistentes de IA (https://llmstxt.org). */
-export function llmsTxt({ negocio }, { programas, preguntas }, absoluta) {
+export function llmsTxt({ negocio }, { programas, preguntas, equipo }, absoluta) {
   return `# ${negocio.nombre}
 
-> Centro de estimulación temprana, nido y talleres para niños de 1 a 2 años en ${negocio.localidad}, provincia de ${negocio.provincia} (Lima, Perú). Grupos pequeños, espacios pensados para ellos y padres bienvenidos. Dirigido por ${negocio.directora}, profesora y directora del colegio Mi Pequeño Paraíso. Atención y consultas por WhatsApp: ${negocio.telefono}.
+> Centro de estimulación temprana, nido y talleres para niños de 1 a 2 años en ${negocio.localidad}, provincia de ${negocio.provincia} (Lima, Perú). Grupos pequeños, espacios pensados para ellos y padres bienvenidos. Coordinado por ${negocio.directora}, coordinadora general del centro y directora del colegio Mi Pequeño Paraíso, junto a las profesoras ${equipo.join(' y ')}. Atención y consultas por WhatsApp: ${negocio.telefono}.
 
 ## Programas
 ${programas.map((p) => `- [${p.nombre}](${absoluta('/#programas')}): ${p.descripcion}`).join('\n')}
@@ -175,7 +177,7 @@ ${programas.map((p) => `- [${p.nombre}](${absoluta('/#programas')}): ${p.descrip
 - [Vacaciones útiles](${absoluta('/#vacaciones')}): programa de enero y febrero para niños de 1 a 2 años.
 - [Talleres personalizados y temáticos](${absoluta('/#talleres')}): individuales, en grupo pequeño o con mamá o papá; talleres de dinosaurios, campesino y pintura.
 - [Galería de fotos](${absoluta('/#galeria')}): fotos reales del centro y de sus talleres.
-- [Quién dirige el centro](${absoluta('/#nosotros')}): ${negocio.directora}.
+- [Quién coordina el centro](${absoluta('/#nosotros')}): ${negocio.directora}, coordinadora general.
 - [Matrícula](${absoluta('/#matricula')}): cómo inscribir a tu hijo.
 - [Cómo llegar](${absoluta('/#ubicacion')}): ${ubicacion(negocio)}.
 

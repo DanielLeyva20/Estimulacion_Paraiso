@@ -18,7 +18,9 @@ import { RevelarDirective } from '../../shared/revelar/revelar.directive';
 import { SiluetasFondoComponent } from '../../shared/silueta/siluetas-fondo.component';
 import {
   ANIOS_DEL_COLEGIO,
+  CARGO_DIRECTORA,
   DATOS_TRAYECTORIA,
+  EQUIPO_MISS,
   FOTO_EQUIPO,
   NOMBRE_COLEGIO,
   NOMBRE_DIRECTORA,
@@ -35,7 +37,7 @@ const RETRASO_POR_RAZON_MS = 90;
 const salidaCubica = (t: number) => 1 - (1 - t) ** 3;
 
 /**
- * Quién está a cargo de Mi Paraíso: la directora y su trayectoria, dentro de una gran nube.
+ * Quién coordina Mi Paraíso: la coordinadora general, su trayectoria y las profesoras de su equipo, dentro de una gran nube.
  * La cifra de años del colegio cuenta desde cero la primera vez que aparece en pantalla.
  */
 @Component({
@@ -57,6 +59,8 @@ export class NosotrosComponent {
   readonly garabatos = GARABATOS_NOSOTROS;
   readonly copos = COPOS_NUBE;
   readonly directora = NOMBRE_DIRECTORA;
+  readonly cargo = CARGO_DIRECTORA;
+  readonly equipo = EQUIPO_MISS;
   readonly colegio = NOMBRE_COLEGIO;
   readonly aniosDelColegio = ANIOS_DEL_COLEGIO;
   readonly foto = FOTO_EQUIPO;
@@ -65,7 +69,7 @@ export class NosotrosComponent {
   readonly siluetas = SILUETAS_NOSOTROS;
   readonly retrasoPorRazonMs = RETRASO_POR_RAZON_MS;
   readonly whatsapp = whatsappUrl(
-    `Hola Mi Paraíso, quisiera agendar una visita y conocer a la directora ${NOMBRE_DIRECTORA}.`
+    `Hola Mi Paraíso, quisiera agendar una visita y conocer a la coordinadora general, ${NOMBRE_DIRECTORA}.`
   );
 
   readonly aniosMostrados = signal(0);

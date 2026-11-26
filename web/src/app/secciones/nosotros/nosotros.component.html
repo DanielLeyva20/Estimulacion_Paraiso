@@ -32,6 +32,28 @@
             </figcaption>
           </div>
 
+          <!-- Las dos profesoras del equipo, en círculos debajo de la foto grupal. -->
+          <ul class="equipo" aria-label="Profesoras del equipo" appRevelar="160">
+            @for (miss of equipo; track miss.nombre) {
+              <li class="miss">
+                <span class="miss-foto">
+                  <img
+                    [appAdaptable]="miss.foto.src"
+                    sizes="96px"
+                    [alt]="miss.foto.alt"
+                    [width]="miss.foto.ancho"
+                    [height]="miss.foto.alto"
+                    loading="lazy"
+                    decoding="async" />
+                </span>
+                <span class="grid leading-tight">
+                  <strong class="font-display text-[1.05rem] font-extrabold">{{ miss.nombre }}</strong>
+                  <span class="text-sm text-tinta-suave">{{ miss.apellidos }}</span>
+                </span>
+              </li>
+            }
+          </ul>
+
           <div #sello class="sello-anios" role="img" [attr.aria-label]="aniosDelColegio + ' años del colegio ' + colegio">
             <span class="font-display text-[clamp(2rem,4vw,2.75rem)] leading-none font-extrabold tabular-nums" aria-hidden="true">
               {{ aniosMostrados() }}
@@ -42,16 +64,16 @@
 
         <div class="grid justify-items-start gap-5 lg:col-span-6">
           <header class="grid gap-4" data-acequia="nosotros">
-            <h2 id="titulo-nosotros" appRevelar>Conoce a quien está <span class="con-subrayado text-morado">a cargo<app-garabato class="subrayado-titulo text-mostaza" forma="subrayado" /></span></h2>
+            <h2 id="titulo-nosotros" appRevelar>Conoce a la <span class="con-subrayado text-morado">coordinadora general<app-garabato class="subrayado-titulo text-mostaza" forma="subrayado" /></span></h2>
             <p class="max-w-xl text-[1.125em] text-tinta-suave" appRevelar="80">
-              Dejar a tu hijo en otras manos es más fácil cuando sabes quién está detrás.
+              Dejar a tu hijo en otras manos es más fácil cuando sabes quién cuida de todo.
             </p>
           </header>
 
           <div class="grid gap-1.5" appRevelar="140">
             <h3 class="text-subtitulo">{{ directora }}</h3>
             <span class="w-fit rounded-full bg-turquesa/20 px-3 py-1 text-sm font-semibold text-turquesa-oscuro">
-              Directora de Mi Paraíso
+              {{ cargo }} de Mi Paraíso
             </span>
           </div>
 

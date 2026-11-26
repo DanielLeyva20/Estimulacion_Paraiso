@@ -216,7 +216,10 @@ function datosEstructurados() {
       contactType: 'customer service',
       availableLanguage: 'es'
     },
-    employee: { '@type': 'Person', name: negocio.directora, jobTitle: 'Directora' },
+    employee: [
+      { '@type': 'Person', name: negocio.directora, jobTitle: 'Coordinadora general' },
+      ...contenido.equipo.map((nombre) => ({ '@type': 'Person', name: nombre, jobTitle: 'Profesora' }))
+    ],
     knowsAbout: ['Estimulación temprana', 'Nido', 'Talleres para niños de 1 a 2 años', 'Vacaciones útiles'],
     ...serviciosJsonLd(contenido),
     ...(negocio.redesSociales.length > 0 && { sameAs: negocio.redesSociales })

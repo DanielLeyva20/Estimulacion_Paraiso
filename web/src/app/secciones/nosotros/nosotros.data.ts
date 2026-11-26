@@ -15,7 +15,34 @@ export interface RazonConfianza {
   readonly icono: NombreIcono;
 }
 
-export const NOMBRE_DIRECTORA = 'Yesenia Matos Sánchez';
+export const NOMBRE_DIRECTORA = 'Yesenia Lostaunau Espichan';
+export const CARGO_DIRECTORA = 'Coordinadora general';
+
+/** Profesora ("Miss") del equipo; sus fotos son ilustraciones en public/img. */
+export interface MissEquipo {
+  /** Cómo se la llama en el aula: "Miss Heidy". */
+  readonly nombre: string;
+  readonly apellidos: string;
+  readonly foto: Foto;
+}
+
+export const EQUIPO_MISS: readonly MissEquipo[] = [
+  {
+    nombre: 'Miss Heidy',
+    apellidos: 'Anapan Yangali',
+    foto: {
+      src: 'img/miss-heidy.webp',
+      alt: 'Ilustración de Miss Heidy sonriendo junto a un niño',
+      ancho: 336,
+      alto: 336
+    }
+  },
+  {
+    nombre: 'Miss Indira',
+    apellidos: 'Audante Villavicencio',
+    foto: { src: 'img/miss-indira.webp', alt: 'Ilustración de Miss Indira sonriendo con lentes', ancho: 336, alto: 336 }
+  }
+];
 export const NOMBRE_COLEGIO = 'Mi Pequeño Paraíso';
 export const ANIOS_DEL_COLEGIO = 36;
 
