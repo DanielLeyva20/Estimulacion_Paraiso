@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-/* Sin JavaScript no hay aplicación que retire la pantalla: no se muestra y queda el resumen de <noscript>. */
+/* Sin JavaScript no hay aplicación que retire la pantalla: no se muestra y queda el resumen que va dentro de <app-root>. */
 @media (scripting: none) {
   .carga {
     display: none;

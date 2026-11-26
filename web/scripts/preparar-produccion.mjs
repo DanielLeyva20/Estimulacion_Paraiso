@@ -14,11 +14,14 @@
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { leerContenido, llmsTxt, preguntasJsonLd, resumenEstatico, robotsTxt, serviciosJsonLd } from './contenido-seo.mjs';
 import { CON_HASH, cacheControl, encabezadosSeguridad, extraerScriptSrc, politicaContenido } from './politica-seguridad.mjs';
 
 const RAIZ_WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(RAIZ_WEB, 'dist/mi-paraiso/browser');
 const MARCADOR_SEO = '<meta name="seo-generado">';
+// Angular minifica index.html y escribe el atributo vacío como data-contenido-estatico="".
+const MARCADOR_CONTENIDO = '<div data-contenido-estatico=""></div>';
 const IMAGEN_COMPARTIR = '/img/og-imagen.jpg';
 
 const archivoConfig = JSON.parse(readFileSync(join(RAIZ_WEB, 'sitio.config.json'), 'utf8'));
@@ -44,11 +47,16 @@ const escribir = (ruta, contenido) => {
 const rutaIndex = join(DIST, 'index.html');
 const html = readFileSync(rutaIndex, 'utf8');
 if (!html.includes(MARCADOR_SEO)) throw new Error(`Falta el marcador ${MARCADOR_SEO} en src/index.html.`);
+if (!html.includes(MARCADOR_CONTENIDO)) throw new Error(`Falta el marcador ${MARCADOR_CONTENIDO} en src/index.html.`);
+const contenido = leerContenido(RAIZ_WEB);
 
 const etiquetas = [];
 if (indexable) {
   etiquetas.push(
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`,
     `<link rel="canonical" href="${absoluta('/')}">`,
+    `<link rel="alternate" hreflang="es-PE" href="${absoluta('/')}">`,
+    `<link rel="alternate" hreflang="x-default" href="${absoluta('/')}">`,
     `<meta property="og:url" content="${absoluta('/')}">`,
     `<meta property="og:image" content="${absoluta(IMAGEN_COMPARTIR)}">`,
     `<meta name="twitter:image" content="${absoluta(IMAGEN_COMPARTIR)}">`,
@@ -64,18 +72,20 @@ if (config.tokenCloudflareAnalytics) {
   // La lee src/app/core/analitica.ts para cargar el contador cuando la página ya está lista.
   etiquetas.push(`<meta name="mi-paraiso:analitica" content="${escaparAtributo(config.tokenCloudflareAnalytics)}">`);
 }
-writeFileSync(rutaIndex, html.replace(MARCADOR_SEO, etiquetas.join('\n  ')));
+writeFileSync(
+  rutaIndex,
+  html.replace(MARCADOR_SEO, () => etiquetas.join('\n  ')).replace(MARCADOR_CONTENIDO, () => resumenEstatico(config, contenido))
+);
 
 /* ---------- robots.txt y sitemap.xml ---------- */
 
-escribir(
-  'robots.txt',
-  indexable ? `User-agent: *\nAllow: /\n\nSitemap: ${absoluta('/sitemap.xml')}\n` : 'User-agent: *\nDisallow: /\n'
-);
+escribir('robots.txt', indexable ? robotsTxt(absoluta('/sitemap.xml')) : 'User-agent: *\nDisallow: /\n');
+if (indexable) escribir('llms.txt', llmsTxt(config, contenido, absoluta));
 
 if (indexable) {
   const imagenes = readdirSync(join(DIST, 'img'))
-    .filter((nombre) => /\.(webp|jpg|png)$/.test(nombre))
+    // Solo las fotos originales: las versiones -480 y -960 y los logos no aportan al sitemap de imágenes.
+    .filter((nombre) => /\.(webp|jpg)$/.test(nombre) && !/-\d+\.webp$/.test(nombre) && !/^(logo-|portada-video)/.test(nombre))
     .map((nombre) => `    <image:image><image:loc>${absoluta(`/img/${nombre}`)}</image:loc></image:image>`);
   escribir(
     'sitemap.xml',
@@ -111,6 +121,8 @@ escribir(
   '_headers',
   [
     `/*\n${Object.entries(seguridadHttps).map(([nombre, valor]) => `  ${nombre}: ${valor}`).join('\n')}`,
+    // La dirección temporal de Cloudflare Pages (proyecto.pages.dev) no debe indexarse: compite con el dominio.
+    'https://:project.pages.dev/*\n  X-Robots-Tag: noindex',
     '/\n  Cache-Control: no-cache',
     ...reglasCache
   ].join('\n\n') + '\n'
@@ -204,7 +216,8 @@ function datosEstructurados() {
       availableLanguage: 'es'
     },
     employee: { '@type': 'Person', name: negocio.directora, jobTitle: 'Directora' },
-    knowsAbout: ['Estimulación temprana', 'Nido', 'Talleres para bebés y niños de 0 a 3 años', 'Vacaciones útiles'],
+    knowsAbout: ['Estimulación temprana', 'Nido', 'Talleres para niños de 1 a 2 años', 'Vacaciones útiles'],
+    ...serviciosJsonLd(contenido),
     ...(negocio.redesSociales.length > 0 && { sameAs: negocio.redesSociales })
   };
   const sitio = {
@@ -216,7 +229,8 @@ function datosEstructurados() {
     publisher: { '@id': idCentro }
   };
   // "<" escapado: el JSON nunca puede cerrar la etiqueta <script> por accidente.
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [centro, sitio] }).replace(/</g, '\\u003c');
+  const grafo = [centro, sitio, preguntasJsonLd(absoluta, contenido)];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c');
 }
 
 function escaparAtributo(texto) {
